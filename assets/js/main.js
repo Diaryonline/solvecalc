@@ -1201,6 +1201,8 @@ function _hideSplash() {
 // immediately snap the iframe straight back to the game's real URL.
 var _iframeWatch = null; // { iframe, url }
 function _armIframeEscapeWatch(iframe, url) {
+  // Small Magic is our own mirror and its Sandbox button reloads the frame with ?sandbox: trusted multi-page game.
+  if (/\/embed\/small-magic\//.test(url)) { _iframeWatch = null; return; }
   _iframeWatch = { iframe: iframe, url: url, loads: 0 };
   if (iframe._escapeWatchAttached) return;
   iframe._escapeWatchAttached = true;
