@@ -13,6 +13,7 @@
     '160x300': '6dd2e1a39548758b95f9782755a454d2'
   };
   var NATIVE = '43f99fb8dbcdb37037dd2810a803933f';
+  var basePath = window.SITE_BASE_PATH || '';
   var LADDERS = {
     horizontal: [[728, 90], [468, 60], [320, 50]],
     rect: [[300, 250]],
@@ -37,7 +38,7 @@
     if (!size) { box.remove(); return; }
     box.style.minHeight = size[1] + 'px';
     var f = document.createElement('iframe');
-    f.src = '/assets/ad-frame.html?k=' + KEYS[size[0] + 'x' + size[1]] + '&w=' + size[0] + '&h=' + size[1];
+    f.src = basePath + '/assets/ad-frame.html?k=' + KEYS[size[0] + 'x' + size[1]] + '&w=' + size[0] + '&h=' + size[1];
     f.title = 'Advertisement';
     f.setAttribute('scrolling', 'no');
     f.setAttribute('frameborder', '0');
