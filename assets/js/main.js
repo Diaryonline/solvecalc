@@ -9,6 +9,7 @@ let vaultMode     = false;
 let vaultCode     = '';
 let calcAngleMode = 'DEG';
 let calcLastExpr  = '';
+const SITE_BASE_PATH = window.SITE_BASE_PATH || '';
 
 const display   = document.getElementById('calc-display');
 const exprLine  = document.getElementById('calc-expr');
@@ -559,7 +560,7 @@ function loadVaultData(cb) {
   _vaultQueue.push(cb);
   if (_vaultLoading) return;
   _vaultLoading = true;
-  fetch('/games.json')
+  fetch(SITE_BASE_PATH + '/games.json')
     .then(function(r) { return r.json(); })
     .then(function(data) {
       window.VAULT_DATA = [{ code: '0000', name: 'All', iframe: '', thumb: '' }].concat(data);
@@ -1337,7 +1338,7 @@ function openVaultPlay(game, fromGrid) {
   if (game && game.code === _IGI && !window.crossOriginIsolated) {
     if (typeof _trackPlay === 'function') _trackPlay(game.code);
     if (!('serviceWorker' in navigator)) { alert('This game needs a newer browser.'); return; }
-    navigator.serviceWorker.register('/igi-sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+    navigator.serviceWorker.register(SITE_BASE_PATH + '/igi-sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
       return new Promise(function (res, rej) {
         var ch = new MessageChannel(); ch.port1.onmessage = function () { res(); };
         (reg.active || navigator.serviceWorker.controller).postMessage({ igi: 'arm' }, [ch.port2]);
@@ -2430,14 +2431,14 @@ function filterItems(q) {
     if (titleEl) titleEl.textContent = titleName;
     window.EJS_player = '#game';
     window.EJS_core = 'gba';
-    window.EJS_pathtodata = '/assets/emulatorjs/data/';
+    window.EJS_pathtodata = SITE_BASE_PATH + '/assets/emulatorjs/data/';
     window.EJS_gameUrl = url;
     window.EJS_gameName = titleName;
     window.EJS_startOnLoaded = true;
     // Remove old loader scripts to prevent accumulation
     document.querySelectorAll('script[src*="loader.js"]').forEach(function(s) { s.remove(); });
     var s = document.createElement('script');
-    s.src = '/assets/emulatorjs/data/loader.js';
+    s.src = SITE_BASE_PATH + '/assets/emulatorjs/data/loader.js';
     document.body.appendChild(s);
     booted = true;
     _gbaEverBooted = true;
